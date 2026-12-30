@@ -1,5 +1,5 @@
 SERVICE = gcp-networking
-RUNTIME := python314
+RUNTIME := python315
 PORT = 8080
 DOCKER_PORT := 38080
 PLATFORM := linux/amd64

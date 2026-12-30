@@ -1,13 +1,12 @@
-ARG IMAGE=python
-ARG IMAGE_TAG="3.14-alpine"
+ARG IMAGE="python"
+ARG IMAGE_TAG="3.15-slim"
 FROM ${IMAGE}:${IMAGE_TAG}
-WORKDIR /tmp
-RUN pip install --upgrade pip
-COPY ./pyproject.toml ./
-RUN pip install . --break-system-packages
 ENV PORT=8080
 ENV APP_DIR=/opt/apps/gcp-networking
 ENV APP_APP=app:app
+WORKDIR /tmp
+COPY ./pyproject.toml ./
+RUN pip install --upgrade pip && pip install . --break-system-packages
 RUN mkdir -p $APP_DIR
 RUN mkdir -p /opt/private/gcp_keys
 COPY *.py $APP_DIR/
